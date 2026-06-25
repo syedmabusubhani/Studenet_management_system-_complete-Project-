@@ -1,0 +1,441 @@
+-- Student Management System Project(SQL)
+-- A student management is used by schools, colleges,
+-- and training institutes to manage student information,
+-- course, admission, attendence, exams, fee, and results.
+-- 1. Database Design
+-- Create a students database
+create database students;
+use students;
+-- creating a Students table
+CREATE TABLE Student(
+    student_id INT PRIMARY KEY,
+    student_name VARCHAR(100),
+    gender VARCHAR(10),
+    dob DATE,
+    city VARCHAR(50),
+    admission_date DATE,
+    department_id INT
+);
+INSERT INTO Student VALUES
+(101,'Rahul Sharma','Male','2003-05-10','Delhi','2023-06-01',1),
+(102,'Priya Patel','Female','2004-02-15','Mumbai','2023-06-01',1),
+(103,'Amit Kumar','Male','2003-09-20','Bangalore','2023-06-01',2),
+(104,'Sneha Reddy','Female','2004-01-11','Hyderabad','2023-06-01',1),
+(105,'Arjun Singh','Male','2003-11-12','Delhi','2023-06-01',3),
+(106,'Neha Gupta','Female','2004-03-14','Pune','2023-06-01',2),
+(107,'Karan Verma','Male','2004-07-20','Chennai','2023-06-01',3),
+(108,'Pooja Shah','Female','2004-08-15','Ahmedabad','2023-06-01',1);
+select * from student;
+    -- Create Department Table
+CREATE TABLE Departments(
+    department_id INT PRIMARY KEY,
+    department_name VARCHAR(100)
+);
+INSERT INTO Departments VALUES
+(1,'Computer Science'),
+(2,'Mechanical'),
+(3,'Civil');
+select * from Departments;
+-- Create Course Table
+CREATE TABLE Courses(
+    course_id INT PRIMARY KEY,
+    course_name VARCHAR(100),
+    department_id INT
+);
+INSERT INTO Courses VALUES
+(201,'SQL',1),
+(202,'Python',1),
+(203,'Data Structures',1),
+(204,'Thermodynamics',2),
+(205,'Machine Design',2),
+(206,'Surveying',3),
+(207,'Structural Engineering',3);
+select * from courses;
+-- create enrollment table
+CREATE TABLE Enrollments(
+    enrollment_id INT PRIMARY KEY,
+    student_id INT,
+    course_id INT,
+    enrollment_date DATE
+);
+INSERT INTO Enrollments VALUES
+(1,101,201,'2023-06-10'),
+(2,101,202,'2023-06-10'),
+(3,102,201,'2023-06-10'),
+(4,103,204,'2023-06-10'),
+(5,104,202,'2023-06-10'),
+(6,105,206,'2023-06-10'),
+(7,106,205,'2023-06-10'),
+(8,107,207,'2023-06-10'),
+(9,108,203,'2023-06-10');
+select * from enrollments;
+-- create faculty table
+CREATE TABLE Faculty(
+    faculty_id INT PRIMARY KEY,
+    faculty_name VARCHAR(100),
+    department_id INT
+);
+INSERT INTO Faculty VALUES
+(1,'Ramesh',1),
+(2,'Suresh',2),
+(3,'Mahesh',3);
+select * from faculty;
+-- create attendence table
+CREATE TABLE Attendance(
+    attendance_id INT PRIMARY KEY,
+    student_id INT,
+    attendance_date DATE,
+    status VARCHAR(20)
+);
+INSERT INTO Attendance VALUES
+(1,101,'2024-01-01','Present'),
+(2,101,'2024-01-02','Absent'),
+(3,102,'2024-01-01','Present'),
+(4,103,'2024-01-01','Present'),
+(5,104,'2024-01-01','Absent'),
+(6,105,'2024-01-01','Present'),
+(7,106,'2024-01-01','Present'),
+(8,107,'2024-01-01','Absent'),
+(9,108,'2024-01-01','Present');
+select * from attendance;
+-- create exam table
+CREATE TABLE Exams(
+    exam_id INT PRIMARY KEY,
+    exam_name VARCHAR(100)
+);
+INSERT INTO Exams VALUES
+(1,'Mid Exam'),
+(2,'Final Exam');
+select * from exams;
+ 
+ -- Create marks Table
+ CREATE TABLE Marks(
+    mark_id INT PRIMARY KEY,
+    student_id INT,
+    exam_id INT,
+    subject_name VARCHAR(100),
+    marks INT
+);
+INSERT INTO Marks VALUES
+(1,101,1,'SQL',85),
+(2,102,1,'SQL',90),
+(3,103,1,'Thermodynamics',75),
+(4,104,1,'Python',95),
+(5,105,1,'Surveying',70),
+(6,106,1,'Machine Design',80),
+(7,107,1,'Structural Engineering',65),
+(8,108,1,'Data Structures',88);
+select * from marks;
+-- create fee table
+CREATE TABLE Fees(
+    payment_id INT PRIMARY KEY,
+    student_id INT,
+    amount DECIMAL(10,2),
+    payment_date DATE,
+    status VARCHAR(20)
+);
+INSERT INTO Fees VALUES
+(1,101,50000,'2024-01-10','Paid'),
+(2,102,50000,'2024-01-10','Paid'),
+(3,103,45000,'2024-01-10','Pending'),
+(4,104,50000,'2024-01-10','Paid'),
+(5,105,40000,'2024-01-10','Pending'),
+(6,106,45000,'2024-01-10','Paid'),
+(7,107,40000,'2024-01-10','Paid'),
+(8,108,50000,'2024-01-10','Pending');
+select * from fees;
+
+
+-- 1. Show all students
+select * from student;
+-- 2. show only students names
+select student_name from student;
+-- 3. find female students
+select * from student 
+    where gender like 'F%';
+-- 4. students from delhi
+select * from student
+ where city like 'D%';
+-- 5. students admitted in 2023
+select * from student
+where year(admission_date) = 2023; 
+select * from 
+student
+where month(admission_date) = 06;
+-- 6 count studens
+select count(*) as total_students
+  from student;
+-- 7. count male students
+select count(*) as total_male_students
+ from student
+  where gender like 'M%';
+-- 8. List Departments
+select * from departments;
+-- 9. list course
+select * from courses;
+-- 10. show fees records
+select * from fees;
+-- 11.Total fees collected
+select 
+   sum(amount) as total_amount
+    from fees where status = 'paid';
+-- 12. Average marks
+select * from marks;
+select 
+  avg(marks) as avg_marks
+   from marks;
+-- 13. Highest marks
+ select 
+   max(marks) from marks;
+-- 14. Lowest marks
+select 
+   min(marks)  
+     from marks;
+-- 15. count students city_wise
+  select * from student;
+  select
+     city,
+     count(*) as total_students_city_wisely
+     from student 
+	 group by city;
+select
+    student_name,
+    count(*) as total_name
+    from student
+    group by student_name;
+-- 16. Department wise students
+  select
+     department_id,
+     count(*) as department_wise_students
+     from student
+     group by department_id;
+-- 17. Average marks by subject
+select * from marks;
+ select 
+    subject_name,
+    avg(marks) as average_marks
+    from marks
+    group by subject_name;
+-- 18. Total pending fees
+select * from fees;
+select 
+   sum(amount) from fees
+     where status = 'pending';
+-- 19. Number of paid students
+select 
+  count(*) as paid_students
+  from fees
+  where status = 'paid';
+  
+-- 20. Number of pending students
+select 
+  count(*) as pending_students
+  from fees
+  where status like 'P%%G';
+
+-- 21. students with department
+select * from student;
+select * from departments;
+select 
+    t1.student_name,
+    t2.department_name
+    from student t1 join departments t2
+    on t1.department_id = t2.department_id;
+-- 22. student with course
+select * from student;
+select * from courses;
+select * from enrollments;
+  select 
+     t1.student_name,
+     t3.course_name
+     from 
+     student t1 join enrollments t2
+     on 
+     t1.student_id = t2.student_id
+     join
+     courses t3
+     on 
+     t2.course_id = t3.course_id;
+        
+-- 23. students with fee status 
+select * from students;
+select * from fees;
+select 
+  t1.student_name,
+  t2.status
+  from 
+  student t1 join fees t2
+  on 
+  t1.student_id = t2.student_id;
+  
+  
+-- 24. Students with marks report
+select * from student;
+select * from marks;
+select 
+  t1.student_name,
+  t2.subject_name,
+  t2.marks
+  from 
+  student t1 join marks t2
+  on
+  t1.student_id = t2.student_id;
+
+-- 25. students Attendence Report
+select * from student;
+select * from attendance;
+select 
+  t1.student_name,
+  t2.status
+  from 
+  student t1
+  join
+  attendance t2
+  on 
+  t1.student_id = t2.student_id;
+  -- 26. faculty with departments
+  select * from faculty;
+  select * from departments;
+    select 
+     t1.faculty_name,
+     t2.department_name
+     from
+     faculty t1
+     join
+     departments t2
+     on
+     t1.department_id = t2.department_id;
+
+-- 27. Students with unpaid fees
+select * from student;
+select * from fees;
+select
+  t1.student_name,
+  t2.status
+  from 
+  student t1
+  join
+  fees t2
+  on 
+  t1.student_id = t2.student_id
+  where 
+  t2.status = 'pending'order by 1 desc;
+  
+-- 28. Students score above 80
+select * from student;
+select * from marks;
+select 
+  t1.student_name,
+  t2.marks
+  from 
+  student t1
+  join
+  marks t2
+  on 
+  t1.student_id = t2.student_id
+  where marks >= 80 order by 1 ;
+  
+-- 29. Students Enrolled in sql
+select * from student;
+select * from enrollments;
+select * from courses;
+ select 
+  t1.student_name,
+  t3.course_name
+  from 
+  student t1
+  join
+  enrollments t2
+  on
+  t1.student_id = t2.student_id 
+  join
+  courses t3
+  on
+  t2.course_id = t3.course_id
+  where course_name = 'SQL';
+  
+-- 30. Course wise student count
+select * from courses;
+select * from student;
+select * from enrollments;
+select 
+ t1.course_name,
+ count(t2.enrollment_id)
+ from 
+ courses t1
+ join 
+ enrollments t2 
+ on 
+ t1.course_id = t2.course_id 
+ group by 1;
+ 
+ -- 31. Top Scorer
+  select * from student;
+  select * from marks;
+  select * from marks
+ order by 1 desc limit 1;
+ select 
+    t1.student_name,
+    t2.mark_id,
+    t2.student_id,
+    t2.exam_id,
+    t2.subject_name,
+    t2.marks
+    from 
+	student t1
+    join 
+    marks t2
+    on 
+    t1.student_id = t2.student_id
+    order by marks desc limit 1;
+ 
+-- 32. Second highest score
+ select 
+    t1.student_name,
+    t2.mark_id,
+    t2.student_id,
+    t2.exam_id,
+    t2.subject_name,
+    t2.marks
+    from 
+	student t1
+    join 
+    marks t2
+    on 
+    t1.student_id = t2.student_id
+    order by 2 desc limit 2;
+     
+select max(marks) from marks where marks < (select max(marks) from marks);
+select max(marks) from marks;
+select * from marks order by marks desc limit 2;
+select 
+    t1.student_name,
+    t2.mark_id,
+    t2.student_id,
+    t2.exam_id,
+    t2.subject_name,
+    t2.marks
+    from 
+	student t1
+    join 
+    marks t2
+    on 
+    t1.student_id = t2.student_id
+    order by marks desc limit 2;
+-- 33. students above average marks
+ select * from marks where marks > (select avg(marks) from marks);
+ -- 34. Rank students
+ select * from students;
+ select
+  student_id,
+  marks,
+  rank() over(order by marks desc) rank_no
+  from marks;
+ -- 35. Attendence Percentage
+ select * from attendance;
+ select 
+  student_id,
+  round((case when status = 'present' then 1 else 0 end) * 100.0/count(*),2)
+  attendance_percentage
+  from attendance
+  group by attendance_id;
